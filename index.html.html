@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python to AI Agent · 1-Year Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --bg-card: #FAF7F1;
+    --bg-elevated: #FDFBF6;
+    --text: #1A1817;
+    --text-muted: #5C5651;
+    --text-soft: #8A8478;
+    --accent: #C75D3F;
+    --accent-hover: #B14E33;
+    --accent-soft: #F0DED2;
+    --success: #4A6741;
+    --success-soft: #DDE5D6;
+    --border: #D4CCC0;
+    --border-soft: #E8E0D5;
+    --error: #B14E33;
+    --error-soft: #F5DCD0;
+    --shadow-sm: 0 1px 2px rgba(26, 24, 23, 0.04);
+    --shadow-md: 0 4px 12px rgba(26, 24, 23, 0.06);
+    --shadow-lg: 0 12px 32px rgba(26, 24, 23, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+  /* ===== LOGIN SCREEN ===== */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    position: relative;
+  }
+  .login-screen::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 60%);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .login-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+  }
+  .login-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .login-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .login-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    font-variation-settings: "opsz" 144;
+  }
+  .login-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .login-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .login-button {
+    width: 100%;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .login-button:hover { background: #2C2925; transform: translateY(-1px); }
+  .login-button:active { transform: translateY(0); }
+
+  .login-error {
+    background: var(--error-soft);
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .login-error.show { display: block; }
+
+  .login-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--text-soft);
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+  }
+
+  /* ===== DASHBOARD (existing, with user pill added) ===== */
+  .roadmap-app {
+    padding: 24px 16px 80px;
+    display: none;
+  }
+  .roadmap-app.active { display: block; }
+  .container { max-width: 980px; margin: 0 auto; }
+
+  .hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .user-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 6px 6px 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .logout-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .logout-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .hero-subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 28px; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 28px; font-weight: 500;
+    color: var(--text); line-height: 1;
+  }
+  .stat-value .unit { font-size: 14px; color: var(--text-muted); margin-left: 4px; font-family: 'DM Sans', sans-serif; }
+
+  .progress-bar {
+    height: 6px; background: var(--border-soft);
+    border-radius: 3px; overflow: hidden;
+    margin-top: 8px; grid-column: 1 / -1;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, #E07A5F 100%);
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .today-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: var(--shadow-md);
+  }
+  .today-card.has-today {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--accent-soft) 200%);
+  }
+  .today-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 16px; gap: 12px;
+  }
+  .today-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .today-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--text-soft);
+  }
+  .today-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+    margin-bottom: 4px; letter-spacing: -0.01em;
+  }
+  .today-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+    margin: 32px 0 16px; letter-spacing: -0.01em;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .section-title-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-soft); font-weight: 500; }
+
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .month-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .month-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .month-card.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .month-card.completed { background: var(--success-soft); border-color: var(--success); }
+  .month-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; opacity: 0.6;
+    margin-bottom: 6px;
+  }
+  .month-name {
+    font-family: 'Fraunces', serif;
+    font-size: 17px; font-weight: 500;
+    line-height: 1.25; margin-bottom: 8px;
+  }
+  .month-progress {
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: 11px;
+    margin-top: 10px; opacity: 0.85;
+  }
+  .month-progress-bar {
+    height: 3px; background: rgba(0,0,0,0.08);
+    border-radius: 2px; margin-top: 8px; overflow: hidden;
+  }
+  .month-card.active .month-progress-bar { background: rgba(255,255,255,0.15); }
+  .month-progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 2px; transition: width 0.4s ease;
+  }
+  .month-card.active .month-progress-fill { background: var(--bg); }
+  .month-card.completed .month-progress-fill { background: var(--success); }
+
+  .detail-view {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .detail-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .detail-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 8px; font-weight: 500;
+  }
+  .detail-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px; font-weight: 500;
+    letter-spacing: -0.01em; line-height: 1.15;
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 144;
+  }
+  .detail-goal { color: var(--text-muted); font-size: 14px; font-style: italic; }
+
+  .week-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .week-tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .week-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .week-tab.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .week-tab .week-progress-dot {
+    display: inline-block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--success);
+    margin-left: 6px; vertical-align: middle;
+  }
+
+  .week-info {
+    background: var(--bg-elevated);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .week-info strong { color: var(--text); font-weight: 600; }
+
+  .day-list { display: flex; flex-direction: column; gap: 10px; }
+  .day-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: all 0.2s ease;
+  }
+  .day-card.is-today {
+    border-color: var(--accent);
+    background: linear-gradient(to right, var(--accent-soft) 0%, var(--bg-elevated) 60%);
+    box-shadow: var(--shadow-md);
+  }
+  .day-card.all-done { background: var(--success-soft); border-color: var(--success); opacity: 0.85; }
+  .day-header {
+    display: flex; justify-content: space-between;
+    align-items: baseline; margin-bottom: 12px; gap: 12px;
+  }
+  .day-meta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-soft); font-weight: 500;
+  }
+  .day-name {
+    font-family: 'Fraunces', serif;
+    font-size: 17px; font-weight: 500; letter-spacing: -0.01em;
+  }
+  .day-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-soft); }
+  .day-hours {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 6px; font-weight: 500;
+  }
+  .day-card.is-today .day-hours { background: var(--bg-elevated); }
+
+  .task-list { display: flex; flex-direction: column; gap: 6px; }
+  .task {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 8px;
+    cursor: pointer; transition: background 0.15s ease;
+    user-select: none;
+  }
+  .task:hover { background: rgba(0,0,0,0.03); }
+  .task-checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px; flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s ease;
+    background: var(--bg-elevated);
+  }
+  .task.checked .task-checkbox { background: var(--success); border-color: var(--success); }
+  .task-checkbox::after {
+    content: ''; width: 5px; height: 9px;
+    border: solid white; border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 2px;
+  }
+  .task.checked .task-checkbox::after { transform: rotate(45deg) scale(1); }
+  .task-text { font-size: 14px; color: var(--text); line-height: 1.5; flex: 1; }
+  .task.checked .task-text {
+    color: var(--text-soft); text-decoration: line-through;
+    text-decoration-thickness: 1px; text-decoration-color: var(--text-soft);
+  }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-state-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; margin-bottom: 8px; color: var(--text);
+  }
+
+  .actions {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 24px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .btn {
+    background: var(--text); color: var(--bg);
+    border: none; padding: 10px 18px;
+    border-radius: 10px; font-family: inherit;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover { background: #2C2925; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { color: var(--accent); border-color: var(--accent); background: transparent; }
+  .btn-danger:hover { color: #B14E33; border-color: #B14E33; }
+
+  .quote {
+    text-align: center; margin: 40px 0 20px;
+    padding: 24px; color: var(--text-muted);
+    font-family: 'Fraunces', serif;
+    font-style: italic; font-size: 15px;
+    max-width: 540px; margin-left: auto; margin-right: auto;
+  }
+  .quote::before, .quote::after { content: '—'; color: var(--accent); margin: 0 12px; }
+
+  .footer {
+    text-align: center; margin-top: 40px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-soft);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .roadmap-app { padding: 16px 12px 60px; }
+    .hero { padding: 24px 20px; }
+    .detail-view { padding: 20px 16px; }
+    .month-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .day-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .login-card { padding: 32px 24px; }
+    .login-title { font-size: 26px; }
+  }
+  @media (max-width: 380px) { .month-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-eyebrow">Sign in to continue</div>
+    <h1 class="login-title">Python to <em>AI Agent</em></h1>
+    <p class="login-subtitle">Your personal 1-year roadmap. Each learner has their own progress.</p>
+
+    <div class="login-error" id="loginError">Wrong username or password. Try again.</div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-button">Sign in →</button>
+    </form>
+
+    <div class="login-footer">10 learner accounts · Progress saves on this device</div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="roadmap-app" id="dashboard">
+  <div class="container">
+    <div class="hero">
+      <div class="user-bar">
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userGreeting">Welcome back</span>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()">Sign out</button>
+      </div>
+
+      <div class="hero-eyebrow">A 1-year plan · Starts May 11, 2026</div>
+      <h1 class="hero-title">Python to <em>AI Agent</em> Builder</h1>
+      <p class="hero-subtitle">Daily plan to take you from beginner to building working AI agents. Discipline beats motivation.</p>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label">Day</span>
+          <span class="stat-value" id="currentDay">0<span class="unit">/ 336</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Tasks Done</span>
+          <span class="stat-value" id="tasksDone">0<span class="unit" id="totalTasks">/ 0</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="streak">0<span class="unit">days</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Progress</span>
+          <span class="stat-value" id="progressPct">0<span class="unit">%</span></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="todayCard"></div>
+
+    <h2 class="section-title">Phases <span class="section-title-num">12 months · 4 weeks each</span></h2>
+    <div class="month-grid" id="monthGrid"></div>
+
+    <div id="detailView"></div>
+
+    <div class="actions">
+      <span style="font-size: 12px; color: var(--text-soft); font-family: 'JetBrains Mono', monospace;">
+        Progress saved to your account on this device
+      </span>
+      <button class="btn btn-secondary btn-danger" onclick="resetProgress()">Reset my progress</button>
+    </div>
+
+    <p class="quote">Discipline beats motivation. Consistency beats intensity. Building beats watching.</p>
+
+    <div class="footer">Custom roadmap · Built for the long haul · 1 day at a time</div>
+  </div>
+</div>
+
+<script>
+// ============ USER ACCOUNTS (10) ============
+const USERS = {
+  'learner01': 'aurora-7k',
+  'learner02': 'cosmos-3p',
+  'learner03': 'nebula-9m',
+  'learner04': 'pulsar-4t',
+  'learner05': 'quasar-8n',
+  'learner06': 'galaxy-2r',
+  'learner07': 'meteor-5w',
+  'learner08': 'comet-6f',
+  'learner09': 'orbit-1d',
+  'learner10': 'lunar-3v'
+};
+
+// ============ STORAGE (localStorage with in-memory fallback) ============
+const storage = (() => {
+  let useLS = false;
+  try {
+    localStorage.setItem('__t__', '1');
+    localStorage.removeItem('__t__');
+    useLS = true;
+  } catch(e) {}
+  const mem = {};
+  return {
+    get: (k) => useLS ? localStorage.getItem(k) : (mem[k] || null),
+    set: (k, v) => { if (useLS) localStorage.setItem(k, v); else mem[k] = v; },
+    remove: (k) => { if (useLS) localStorage.removeItem(k); else delete mem[k]; }
+  };
+})();
+
+// ============ DATA ============
+const START_DATE = new Date('2026-05-11T00:00:00');
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const ROADMAP = [
+  {
+    title: "Python Fundamentals",
+    goal: "Build solid foundation in Python syntax and core concepts.",
+    weeks: [
+      { theme: "Setup + Basics", days: [
+        { name: "Setup day", hrs: 1.5, tasks: ["Install Python 3.12 + VS Code + Python extension", "Run your first 'Hello, World!'", "Create folder /python-journey for all projects"] },
+        { name: "Variables & types", hrs: 2, tasks: ["Learn int, float, str, bool", "Practice type conversion (int(), str(), float())", "Write 5 mini scripts using different types"] },
+        { name: "Operators", hrs: 2, tasks: ["Arithmetic & comparison operators", "Logical operators (and, or, not)", "Solve 10 simple operator problems"] },
+        { name: "Strings", hrs: 2, tasks: ["String methods (upper, lower, split, replace)", "f-strings & string formatting", "Practice slicing s[1:4], s[::-1]"] },
+        { name: "Input + practice", hrs: 2, tasks: ["Use input() function", "Build interactive name-greeter script", "Solve 10 small problems"] },
+        { name: "Mini project", hrs: 3, tasks: ["Build a Tip Calculator (CLI)", "Add edge cases (negative bill, etc.)", "Write a README for it"] },
+        { name: "Review + GitHub", hrs: 2, tasks: ["Create GitHub account if you don't have one", "Push first repo with project", "Review week notes"] }
+      ]},
+      { theme: "Control Flow", days: [
+        { name: "if/elif/else", hrs: 2, tasks: ["Conditional statements", "Indentation rules", "5 practice problems"] },
+        { name: "Nested conditions", hrs: 2, tasks: ["Nested if statements", "Truthy / falsy values", "Build a grade calculator"] },
+        { name: "for loops", hrs: 2, tasks: ["for loop syntax + range()", "Iterating lists/strings", "5 looping problems"] },
+        { name: "while loops", hrs: 2, tasks: ["while loops", "break, continue, pass", "When to use while vs for"] },
+        { name: "Nested loops", hrs: 2, tasks: ["Pattern printing (triangle, square)", "5 nested loop problems", "Time complexity intuition"] },
+        { name: "Mini project", hrs: 3, tasks: ["Number Guessing Game with hints", "Add difficulty levels", "Push to GitHub"] },
+        { name: "Review", hrs: 1.5, tasks: ["Re-do hard problems from this week", "Update notes", "Plan next week"] }
+      ]},
+      { theme: "Data Structures", days: [
+        { name: "Lists basics", hrs: 2, tasks: ["List creation + indexing", "List methods (append, pop, sort)", "5 list problems"] },
+        { name: "Lists advanced", hrs: 2, tasks: ["Slicing & negative indexing", "List comprehensions", "Solve 5 LeetCode-style list problems"] },
+        { name: "Tuples", hrs: 1.5, tasks: ["Tuple creation, immutability", "Tuple unpacking", "When to use tuples vs lists"] },
+        { name: "Dictionaries", hrs: 2, tasks: ["Dict creation, keys/values/items", "Dict methods (get, update, pop)", "Build a word frequency counter"] },
+        { name: "Sets + comprehensions", hrs: 2, tasks: ["Set operations (union, intersection)", "Dict & set comprehensions", "5 mixed problems"] },
+        { name: "Mini project", hrs: 3, tasks: ["CLI Contact Book (add/search/delete)", "Save data to a file (basic)", "Push to GitHub"] },
+        { name: "Review", hrs: 1.5, tasks: ["Practice mixed data structure problems", "Update GitHub README on all projects", "Self-quiz"] }
+      ]},
+      { theme: "Functions, Files, Errors", days: [
+        { name: "Functions basics", hrs: 2, tasks: ["def, parameters, return", "Docstrings", "Write 10 small utility functions"] },
+        { name: "Function args deeply", hrs: 2, tasks: ["Default args", "*args and **kwargs", "Keyword vs positional args"] },
+        { name: "Lambda + scope", hrs: 1.5, tasks: ["Lambda functions", "Local vs global scope", "Closures intro"] },
+        { name: "File I/O", hrs: 2, tasks: ["Read/write text files", "with statement (context manager)", "Read CSV manually (no pandas)"] },
+        { name: "Error handling", hrs: 2, tasks: ["try/except/finally", "Common exceptions", "Add error handling to old projects"] },
+        { name: "Mini project", hrs: 3, tasks: ["Password Generator with options (length, symbols)", "Save passwords to a file (just for practice — never real ones)", "Push to GitHub"] },
+        { name: "Month 1 review", hrs: 2, tasks: ["Review all 4 weeks", "Make a 'cheat sheet' of everything learned", "Celebrate finishing Month 1!"] }
+      ]}
+    ]
+  },
+  {
+    title: "Intermediate Python + Git",
+    goal: "OOP, code organization, and Git/GitHub mastery.",
+    weeks: [
+      { theme: "OOP Part 1", days: [
+        { name: "Classes intro", hrs: 2, tasks: ["class keyword, __init__", "self parameter", "Create your first class"] },
+        { name: "Instance vs class vars", hrs: 2, tasks: ["Instance variables", "Class variables", "When to use which"] },
+        { name: "Methods", hrs: 2, tasks: ["Instance methods", "Class methods (@classmethod)", "Static methods (@staticmethod)"] },
+        { name: "Encapsulation", hrs: 2, tasks: ["Private (_ and __) variables", "Getter/setter methods", "When to keep things private"] },
+        { name: "Practice", hrs: 2, tasks: ["Model a Car class with full features", "Model a Student class with grades", "Refactor old code into classes"] },
+        { name: "Mini project", hrs: 3, tasks: ["Bank Account class system", "Multiple accounts, transfers", "Push to GitHub"] },
+        { name: "Review", hrs: 1.5, tasks: ["OOP concepts cheat sheet", "Re-watch any confusing topic", "Self-quiz"] }
+      ]},
+      { theme: "OOP Part 2", days: [
+        { name: "Inheritance", hrs: 2, tasks: ["Single inheritance", "super() function", "Method overriding"] },
+        { name: "Multiple inheritance", hrs: 2, tasks: ["Multi-level vs multiple inheritance", "Method Resolution Order (MRO)", "Mixins concept"] },
+        { name: "Polymorphism", hrs: 2, tasks: ["Duck typing", "Abstract base classes (abc module)", "Real polymorphism examples"] },
+        { name: "Dunder methods", hrs: 2, tasks: ["__str__ vs __repr__", "__len__, __eq__, __lt__", "__add__, __getitem__"] },
+        { name: "Practice", hrs: 2, tasks: ["Design a Shape hierarchy (Circle, Square, Triangle)", "Implement comparison operators on a class", "Code review your own old code"] },
+        { name: "Mini project", hrs: 3, tasks: ["Library Management System (OOP)", "Books, Members, Borrowings", "Push to GitHub"] },
+        { name: "Review", hrs: 1.5, tasks: ["Compare OOP intuition before/after", "Read 1 article on SOLID principles", "Plan next week"] }
+      ]},
+      { theme: "Modules + Standard Library", days: [
+        { name: "Imports", hrs: 1.5, tasks: ["import vs from-import", "Create your own module", "__name__ == '__main__'"] },
+        { name: "os, sys, datetime", hrs: 2, tasks: ["File system with os/pathlib", "Command-line args (sys.argv)", "Date and time manipulation"] },
+        { name: "random, math, json", hrs: 2, tasks: ["random module use cases", "math module functions", "Read/write JSON files"] },
+        { name: "Virtual environments", hrs: 2, tasks: ["python -m venv setup", "pip install + freeze", "requirements.txt for projects"] },
+        { name: "pathlib", hrs: 1.5, tasks: ["pathlib over os.path", "Path operations", "Refactor old code to use pathlib"] },
+        { name: "Mini project", hrs: 3, tasks: ["Daily Quote Fetcher (uses random + datetime + json)", "Save quotes to JSON, fetch random per day", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["Standard lib cheat sheet", "Pick 1 stdlib module to explore further", "Plan next week"] }
+      ]},
+      { theme: "Git + GitHub Mastery", days: [
+        { name: "Git basics", hrs: 2, tasks: ["init, add, commit, status, log", "Configure name + email", "Make your first 5 commits"] },
+        { name: "Git branches", hrs: 2, tasks: ["branch, checkout, merge", "Resolve a merge conflict (intentional)", "Why branches matter"] },
+        { name: "GitHub workflow", hrs: 2, tasks: ["Push, pull, clone", "Forks vs branches", "GitHub Issues basics"] },
+        { name: "Good READMEs", hrs: 2, tasks: ["Write a great README template", "Add badges, screenshots", "Update all old project READMEs"] },
+        { name: "Pull requests", hrs: 2, tasks: ["Create a PR (even on your own repo)", "Review process", "Squash & merge concepts"] },
+        { name: "Push everything", hrs: 3, tasks: ["Push ALL projects to GitHub", "Add .gitignore to each", "Pin best 3 to your profile"] },
+        { name: "Month 2 review", hrs: 2, tasks: ["GitHub profile polish", "Compare old code vs new code (you've grown!)", "Plan Month 3"] }
+      ]}
+    ]
+  },
+  {
+    title: "Advanced Python + DSA",
+    goal: "Pythonic patterns and problem-solving fundamentals.",
+    weeks: [
+      { theme: "Advanced Python Features", days: [
+        { name: "Comprehensions deeply", hrs: 2, tasks: ["List/dict/set comprehensions complex cases", "Nested comprehensions", "Convert old loops to comprehensions"] },
+        { name: "Iterators", hrs: 2, tasks: ["iter() and next()", "Custom iterators with __iter__/__next__", "When iterators help with memory"] },
+        { name: "Generators", hrs: 2, tasks: ["yield keyword", "Generator expressions", "Build an infinite Fibonacci generator"] },
+        { name: "Decorators basics", hrs: 2, tasks: ["@decorator syntax", "Write your first decorator", "functools.wraps"] },
+        { name: "Decorators advanced", hrs: 2, tasks: ["Decorators with args", "Chaining decorators", "Practical: timing + caching decorators"] },
+        { name: "Mini project", hrs: 3, tasks: ["Custom logging decorator", "Apply it to old projects", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["Re-implement decorators from scratch", "Cheat sheet", "Plan next week"] }
+      ]},
+      { theme: "More Advanced Python", days: [
+        { name: "Context managers", hrs: 2, tasks: ["with statement deeply", "__enter__ and __exit__", "contextlib module"] },
+        { name: "Type hints", hrs: 2, tasks: ["Basic type hints", "typing: List, Dict, Optional, Union", "mypy for type checking"] },
+        { name: "dataclasses", hrs: 2, tasks: ["@dataclass decorator", "Default values, post_init", "Frozen dataclasses"] },
+        { name: "Regex basics", hrs: 2, tasks: ["re module fundamentals", "Common patterns", "Email/phone validators"] },
+        { name: "Functional programming", hrs: 2, tasks: ["map, filter, reduce", "When to use them", "Comprehension vs map/filter"] },
+        { name: "Mini project", hrs: 3, tasks: ["Web scraper with BeautifulSoup", "Scrape IMDb top 250 to CSV", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["Polish all advanced concepts", "Write a blog post draft on what you learned", "Plan DSA week"] }
+      ]},
+      { theme: "DSA Part 1", days: [
+        { name: "Big O", hrs: 2, tasks: ["Time & space complexity intuition", "Common complexities", "Analyze your old code"] },
+        { name: "Arrays/Lists problems", hrs: 2, tasks: ["Two-sum problem", "Best time to buy stock", "3 LeetCode easy"] },
+        { name: "String problems", hrs: 2, tasks: ["Reverse string", "Valid palindrome", "Anagram check"] },
+        { name: "Hash maps", hrs: 2, tasks: ["First unique character", "Group anagrams", "Count vowels"] },
+        { name: "Stacks & queues", hrs: 2, tasks: ["Implement stack with list", "Valid parentheses problem", "Queue with deque"] },
+        { name: "Mixed practice", hrs: 3, tasks: ["Solve 5 mixed easy problems", "Time yourself", "Note patterns you see"] },
+        { name: "Review", hrs: 1.5, tasks: ["Re-do problems you struggled with", "DSA pattern notes", "Plan next week"] }
+      ]},
+      { theme: "DSA Part 2", days: [
+        { name: "Recursion", hrs: 2, tasks: ["Recursion fundamentals", "Factorial, Fibonacci recursive", "When recursion is dangerous"] },
+        { name: "Binary search", hrs: 2, tasks: ["Binary search on sorted array", "Find first/last occurrence", "Search in rotated sorted array"] },
+        { name: "Sorting", hrs: 2, tasks: ["Bubble, selection sort (concept)", "Merge sort (implement)", "Quick sort (concept)"] },
+        { name: "Linked lists", hrs: 2, tasks: ["Implement linked list class", "Reverse a linked list", "Detect cycle"] },
+        { name: "Trees basics", hrs: 2, tasks: ["Binary tree class", "DFS traversal (in/pre/post-order)", "BFS traversal"] },
+        { name: "Practice", hrs: 3, tasks: ["Solve 5 medium-easy problems", "Mix of recursion + trees", "Time yourself"] },
+        { name: "Month 3 review", hrs: 2, tasks: ["Polish all DSA notes", "Look at your Day 1 code (laugh + appreciate)", "Plan Month 4"] }
+      ]}
+    ]
+  },
+  {
+    title: "Async, Testing, APIs, Databases",
+    goal: "Build production-quality Python with real APIs and databases.",
+    weeks: [
+      { theme: "Async + Concurrency", days: [
+        { name: "Threading", hrs: 2, tasks: ["threading module basics", "When threads help (I/O-bound)", "GIL concept (high-level)"] },
+        { name: "Multiprocessing", hrs: 2, tasks: ["multiprocessing basics", "When to use vs threads", "Pool.map example"] },
+        { name: "asyncio basics", hrs: 2, tasks: ["Event loop concept", "async def, await", "asyncio.run()"] },
+        { name: "async patterns", hrs: 2, tasks: ["asyncio.gather", "asyncio.create_task", "Common pitfalls"] },
+        { name: "aiohttp", hrs: 2, tasks: ["aiohttp for async HTTP", "Compare speed: requests vs aiohttp", "Build async URL fetcher"] },
+        { name: "Mini project", hrs: 3, tasks: ["Async website status checker", "Check 100 URLs in parallel", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["When to use which concurrency", "Cheat sheet", "Plan next week"] }
+      ]},
+      { theme: "APIs Deep Dive", days: [
+        { name: "HTTP basics", hrs: 1.5, tasks: ["GET, POST, PUT, DELETE", "Headers, status codes", "Use Postman/Bruno to test APIs"] },
+        { name: "requests library", hrs: 2, tasks: ["GET requests with params", "POST with JSON body", "Handling responses + errors"] },
+        { name: "REST concepts", hrs: 1.5, tasks: ["What makes an API RESTful", "Resources, endpoints", "Idempotency"] },
+        { name: "API auth", hrs: 2, tasks: ["API keys", "Basic auth, Bearer tokens", "Securely store secrets (.env)"] },
+        { name: "Real APIs", hrs: 2, tasks: ["OpenWeatherMap API", "GitHub API", "NewsAPI for current events"] },
+        { name: "Mini project", hrs: 3, tasks: ["Weather CLI app (multiple cities)", "Display nicely formatted output", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["API patterns notes", "List 5 APIs you want to use someday", "Plan DB week"] }
+      ]},
+      { theme: "Databases", days: [
+        { name: "SQL basics 1", hrs: 2, tasks: ["SELECT, WHERE, ORDER BY", "INSERT statements", "Practice on sqlbolt.com"] },
+        { name: "SQL basics 2", hrs: 2, tasks: ["UPDATE, DELETE", "JOINS (INNER, LEFT)", "GROUP BY, aggregates"] },
+        { name: "SQLite + Python", hrs: 2, tasks: ["sqlite3 module", "Cursor, execute, commit", "Build a small DB"] },
+        { name: "PostgreSQL setup", hrs: 2, tasks: ["Install Postgres locally", "psycopg2 driver", "Same queries on Postgres"] },
+        { name: "SQLAlchemy ORM", hrs: 2, tasks: ["ORM concept", "SQLAlchemy basics", "Models + sessions"] },
+        { name: "Mini project", hrs: 3, tasks: ["Movie Database CLI (search, add, rate)", "Use SQLAlchemy + SQLite", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["SQL cheat sheet", "When SQL vs NoSQL", "Plan next week"] }
+      ]},
+      { theme: "Testing + Production Quality", days: [
+        { name: "pytest basics", hrs: 2, tasks: ["Install pytest", "Write your first tests", "Run + interpret results"] },
+        { name: "Testable code", hrs: 2, tasks: ["Write tests for old projects", "Fixtures", "Parametrize tests"] },
+        { name: "Logging", hrs: 2, tasks: ["logging module (replace print)", "Levels: DEBUG, INFO, WARNING, ERROR", "Add logging to old code"] },
+        { name: "Env vars + .env", hrs: 1.5, tasks: ["python-dotenv", "Never commit secrets", "Update .gitignore"] },
+        { name: "Code quality", hrs: 2, tasks: ["black for formatting", "ruff for linting", "Add pre-commit hook"] },
+        { name: "Mini project", hrs: 3, tasks: ["Take 1 old project, add tests + logging + .env", "Make it 'production grade'", "Push"] },
+        { name: "Month 4 review", hrs: 2, tasks: ["Full review", "Compare your code to Month 1's code", "Plan Month 5"] }
+      ]}
+    ]
+  },
+  {
+    title: "Web Development with Python",
+    goal: "Build, secure, and deploy real web APIs.",
+    weeks: [
+      { theme: "Web Basics (just enough)", days: [
+        { name: "HTML essentials", hrs: 2, tasks: ["Tags, structure, semantic HTML", "Build a simple resume page", "Validate with W3C"] },
+        { name: "HTML forms", hrs: 1.5, tasks: ["Inputs, labels, buttons", "GET vs POST in forms", "Build a contact form (UI only)"] },
+        { name: "CSS basics", hrs: 2, tasks: ["Selectors, box model", "Style your resume page", "Variables, basic responsive"] },
+        { name: "Flexbox + Grid", hrs: 2, tasks: ["Flexbox by examples", "Grid by examples", "Build a card layout"] },
+        { name: "JS essentials", hrs: 2, tasks: ["Variables, functions, conditionals", "Just enough to interact with backend", "Don't go too deep"] },
+        { name: "DOM + fetch", hrs: 2, tasks: ["DOM manipulation", "fetch() to call APIs", "Display API data on page"] },
+        { name: "Review", hrs: 1.5, tasks: ["Frontend cheat sheet", "You don't need to be a frontend pro", "Plan next week"] }
+      ]},
+      { theme: "FastAPI Basics", days: [
+        { name: "FastAPI intro", hrs: 2, tasks: ["Install fastapi + uvicorn", "First Hello World API", "Auto docs at /docs"] },
+        { name: "Path & query params", hrs: 2, tasks: ["Path parameters", "Query parameters", "Type hints in routes"] },
+        { name: "Pydantic models", hrs: 2, tasks: ["Request body with Pydantic", "Validation automatically", "Response models"] },
+        { name: "Status & errors", hrs: 1.5, tasks: ["HTTPException", "Custom status codes", "Validation errors"] },
+        { name: "Routers", hrs: 1.5, tasks: ["APIRouter to organize", "Project structure", "Refactor a single-file app"] },
+        { name: "Mini project", hrs: 3, tasks: ["Todo API: CRUD operations", "In-memory storage for now", "Test all endpoints"] },
+        { name: "Review", hrs: 1.5, tasks: ["FastAPI cheat sheet", "Read 1 chapter of FastAPI docs", "Plan next week"] }
+      ]},
+      { theme: "FastAPI Advanced", days: [
+        { name: "DB integration", hrs: 2.5, tasks: ["SQLAlchemy + FastAPI", "Database models", "Dependency-injected sessions"] },
+        { name: "JWT auth 1", hrs: 2, tasks: ["What is JWT", "Generate + validate tokens", "Secure routes"] },
+        { name: "Password hashing", hrs: 2, tasks: ["bcrypt / passlib", "Never store plain passwords", "Signup + login flows"] },
+        { name: "CORS + middleware", hrs: 1.5, tasks: ["CORS what + why", "Custom middleware", "Logging middleware"] },
+        { name: "Dependency injection", hrs: 2, tasks: ["Depends() deeply", "Reusable dependencies", "Auth as dependency"] },
+        { name: "Mini project", hrs: 3, tasks: ["Notes API with auth (signup, login, CRUD notes)", "Each user sees only their notes", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["Auth flow notes", "Read about API security best practices", "Plan deployment"] }
+      ]},
+      { theme: "Deployment", days: [
+        { name: "Docker basics", hrs: 2, tasks: ["Why Docker", "Run nginx in Docker (warm-up)", "Docker basic commands"] },
+        { name: "Dockerfile", hrs: 2, tasks: ["Write Dockerfile for FastAPI app", "Build + run locally", "Multi-stage builds"] },
+        { name: "docker-compose", hrs: 2, tasks: ["Compose file basics", "App + Postgres in one stack", "Local dev with compose"] },
+        { name: "Deploy to Railway", hrs: 2, tasks: ["Railway account + project", "Deploy your Notes API", "Connect Railway Postgres"] },
+        { name: "Env vars + HTTPS", hrs: 1.5, tasks: ["Production env vars", "HTTPS auto on Railway", "Custom domain (optional)"] },
+        { name: "Deploy 2 projects", hrs: 3, tasks: ["Deploy 2 of your APIs publicly", "Share links with friends", "Get first 'real users'"] },
+        { name: "Month 5 review", hrs: 2, tasks: ["You've deployed real APIs!", "Add deployment links to GitHub READMEs", "Plan Month 6"] }
+      ]}
+    ]
+  },
+  {
+    title: "Math + Data Tools",
+    goal: "Math foundation + NumPy/Pandas for data manipulation.",
+    weeks: [
+      { theme: "Math for AI", days: [
+        { name: "Vectors", hrs: 1.5, tasks: ["What is a vector", "Magnitude, direction", "Dot product intuition"] },
+        { name: "Matrices", hrs: 2, tasks: ["Matrix as a transformation", "Matrix multiplication", "Identity, inverse intuition"] },
+        { name: "Probability", hrs: 1.5, tasks: ["Random events", "Conditional probability", "Bayes theorem (intuition)"] },
+        { name: "Statistics", hrs: 1.5, tasks: ["Mean, median, mode", "Variance, std dev", "Normal distribution"] },
+        { name: "3B1B Linear Algebra", hrs: 2, tasks: ["Watch videos 1-5 of 'Essence of Linear Algebra'", "Take notes", "Build intuition over rigor"] },
+        { name: "Practice", hrs: 2, tasks: ["10 stats problems", "Calculate mean/std manually", "Read about p-values"] },
+        { name: "Review", hrs: 1.5, tasks: ["Math cheat sheet", "You don't need PhD math", "Plan NumPy week"] }
+      ]},
+      { theme: "NumPy", days: [
+        { name: "ndarrays", hrs: 2, tasks: ["np.array creation", "Shape, dtype, ndim", "Why arrays > lists for math"] },
+        { name: "Indexing + slicing", hrs: 2, tasks: ["1D, 2D indexing", "Boolean masking", "Fancy indexing"] },
+        { name: "Broadcasting", hrs: 2, tasks: ["Broadcasting rules", "Practical examples", "When it bites you"] },
+        { name: "Math operations", hrs: 2, tasks: ["Element-wise vs matrix ops", "np.dot, np.matmul", "Aggregations (sum, mean, std)"] },
+        { name: "Reshaping + stacking", hrs: 1.5, tasks: ["reshape, ravel, flatten", "vstack, hstack, concatenate", "Common shape errors"] },
+        { name: "Mini project", hrs: 3, tasks: ["Image manipulation with NumPy (load, grayscale, blur)", "No external libs except numpy + PIL for I/O", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["NumPy cheat sheet", "Solve 5 NumPy challenges", "Plan Pandas week"] }
+      ]},
+      { theme: "Pandas", days: [
+        { name: "Series + DataFrames", hrs: 2, tasks: ["pd.Series basics", "pd.DataFrame creation", "Inspecting data (head, info, describe)"] },
+        { name: "Reading data", hrs: 2, tasks: ["read_csv, read_excel, read_json", "Read from URL", "Common parsing issues"] },
+        { name: "Filtering + sorting", hrs: 2, tasks: ["Boolean filtering", "loc vs iloc", "sort_values, sort_index"] },
+        { name: "groupby", hrs: 2, tasks: ["groupby basics", "Aggregations (sum, mean, count)", "Multiple aggregations"] },
+        { name: "Merging + joining", hrs: 2, tasks: ["merge, concat", "Join types", "Common merge mistakes"] },
+        { name: "Mini project", hrs: 3, tasks: ["Sales data analysis on Kaggle dataset", "Answer 10 business questions", "Push notebook"] },
+        { name: "Review", hrs: 1.5, tasks: ["Pandas cheat sheet", "Try Kaggle Learn Pandas course", "Plan viz week"] }
+      ]},
+      { theme: "Visualization + EDA", days: [
+        { name: "Matplotlib", hrs: 2, tasks: ["Line, bar, scatter, histogram", "Customization", "Subplots"] },
+        { name: "Seaborn", hrs: 2, tasks: ["Statistical plots", "Heatmaps, pair plots", "Set context/style"] },
+        { name: "Plotly", hrs: 1.5, tasks: ["Interactive plots", "When Plotly > Matplotlib", "Plotly Express"] },
+        { name: "Jupyter workflow", hrs: 1.5, tasks: ["Jupyter shortcuts", "Markdown cells for notes", "%magic commands"] },
+        { name: "EDA practice", hrs: 2, tasks: ["EDA on Titanic Kaggle dataset", "Find 10 insights", "Visualize each insight"] },
+        { name: "Mini project", hrs: 3, tasks: ["IPL/Cricket data dashboard (Plotly)", "Multi-chart story", "Push notebook + screenshots"] },
+        { name: "Month 6 review", hrs: 2, tasks: ["You can do EDA now!", "Update GitHub with notebooks", "Plan ML month"] }
+      ]}
+    ]
+  },
+  {
+    title: "Machine Learning",
+    goal: "Classical ML algorithms with scikit-learn, end-to-end workflow.",
+    weeks: [
+      { theme: "ML Fundamentals", days: [
+        { name: "ML types", hrs: 1.5, tasks: ["Supervised, unsupervised, RL intro", "Classification vs regression", "Real-world examples"] },
+        { name: "Train-test split", hrs: 2, tasks: ["Why split data", "scikit-learn train_test_split", "Validation set vs test set"] },
+        { name: "Bias-variance", hrs: 1.5, tasks: ["Bias-variance intuition", "Overfit vs underfit", "Visual examples"] },
+        { name: "Regularization", hrs: 1.5, tasks: ["L1 (Lasso) vs L2 (Ridge) intuition", "Why regularize", "When to apply"] },
+        { name: "Cross-validation", hrs: 2, tasks: ["k-fold CV", "Stratified CV", "When CV matters"] },
+        { name: "First sklearn model", hrs: 3, tasks: ["scikit-learn basics", "Train your first classifier", "Score and predict"] },
+        { name: "Review", hrs: 1.5, tasks: ["ML lifecycle notes", "Watch 1 StatQuest video", "Plan supervised week"] }
+      ]},
+      { theme: "Supervised Learning", days: [
+        { name: "Linear regression", hrs: 2, tasks: ["Linear regression intuition", "Implement with sklearn", "Visualize fit"] },
+        { name: "Logistic regression", hrs: 2, tasks: ["Logistic for classification", "Sigmoid function", "Binary classification project"] },
+        { name: "Decision trees", hrs: 2, tasks: ["How trees split", "Visualize a tree", "Pros and cons"] },
+        { name: "Random forests", hrs: 2, tasks: ["Ensemble idea", "Random forest hyperparams", "Feature importance"] },
+        { name: "XGBoost intro", hrs: 2, tasks: ["Gradient boosting concept", "XGBoost basics", "Why it wins on tabular data"] },
+        { name: "Mini project", hrs: 4, tasks: ["House Price Prediction (Kaggle)", "Try multiple models", "Push notebook"] },
+        { name: "Review", hrs: 1.5, tasks: ["When to use which algo", "Watch StatQuest on boosting", "Plan unsupervised week"] }
+      ]},
+      { theme: "Unsupervised + Evaluation", days: [
+        { name: "K-means", hrs: 2, tasks: ["K-means algorithm", "Choosing k (elbow method)", "Visualize clusters"] },
+        { name: "Hierarchical clustering", hrs: 1.5, tasks: ["Agglomerative clustering", "Dendrograms", "When vs k-means"] },
+        { name: "PCA", hrs: 2, tasks: ["Dimensionality reduction why", "PCA intuition", "Visualize MNIST in 2D"] },
+        { name: "Classification metrics", hrs: 2, tasks: ["Accuracy, precision, recall, F1", "When each matters", "Imbalanced data"] },
+        { name: "ROC/AUC", hrs: 2, tasks: ["ROC curve", "AUC interpretation", "Confusion matrix deep"] },
+        { name: "Mini project", hrs: 3, tasks: ["Customer segmentation with K-means", "Use real e-commerce or mall data", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["Metrics cheat sheet", "Plan feature eng week"] }
+      ]},
+      { theme: "Feature Eng + Project", days: [
+        { name: "Categorical encoding", hrs: 2, tasks: ["One-hot, label, target encoding", "Cardinality concerns", "Pipeline-friendly encoders"] },
+        { name: "Scaling", hrs: 1.5, tasks: ["StandardScaler vs MinMaxScaler", "When scaling matters", "Avoid leakage"] },
+        { name: "Feature selection", hrs: 2, tasks: ["Filter, wrapper, embedded methods", "Feature importance", "Recursive feature elimination"] },
+        { name: "GridSearchCV", hrs: 2, tasks: ["Hyperparameter tuning", "GridSearch vs RandomSearch", "Time vs benefit"] },
+        { name: "sklearn Pipelines", hrs: 2, tasks: ["Pipeline class", "ColumnTransformer", "Avoid leakage with pipelines"] },
+        { name: "Capstone ML", hrs: 4, tasks: ["End-to-end ML on Kaggle dataset", "Submit a Kaggle competition!", "Push polished notebook"] },
+        { name: "Month 7 review", hrs: 2, tasks: ["You're an ML practitioner now", "Read 1 ML paper abstract", "Plan DL month"] }
+      ]}
+    ]
+  },
+  {
+    title: "Deep Learning",
+    goal: "Neural networks fundamentals + PyTorch for vision and sequence models.",
+    weeks: [
+      { theme: "Neural Networks", days: [
+        { name: "Perceptron", hrs: 2, tasks: ["What is a neuron", "Activation functions", "Visualize them"] },
+        { name: "Forward prop", hrs: 2, tasks: ["Layers, weights, biases", "Forward propagation by hand", "On paper for a 2-layer net"] },
+        { name: "Loss functions", hrs: 1.5, tasks: ["MSE, cross-entropy", "When each is used", "Implement them in NumPy"] },
+        { name: "Backprop intuition", hrs: 2, tasks: ["Chain rule reminder", "Backprop intuition (no full derivation)", "Watch 3B1B NN videos"] },
+        { name: "Optimizers", hrs: 2, tasks: ["SGD, momentum, Adam", "Learning rate intuition", "Why Adam usually works"] },
+        { name: "NN by hand", hrs: 4, tasks: ["Build a 2-layer NN in pure NumPy", "Train on a tiny dataset", "Watch it learn"] },
+        { name: "Review", hrs: 1.5, tasks: ["DL cheat sheet", "Plan PyTorch week"] }
+      ]},
+      { theme: "PyTorch", days: [
+        { name: "Tensors", hrs: 2, tasks: ["torch.tensor basics", "Operations + GPU", "Compare with NumPy"] },
+        { name: "Autograd", hrs: 2, tasks: ["requires_grad", "backward()", "How autograd builds graphs"] },
+        { name: "nn.Module", hrs: 2, tasks: ["Custom layers + forward()", "Standard layers (Linear, Conv2d)", "Sequential"] },
+        { name: "Training loop", hrs: 2.5, tasks: ["Standard PyTorch training loop", "Optimizer + scheduler", "Save/load models"] },
+        { name: "Datasets + DataLoaders", hrs: 2, tasks: ["torch.utils.data.Dataset", "DataLoader (batch, shuffle)", "Custom dataset"] },
+        { name: "MNIST classifier", hrs: 4, tasks: ["Build a 2-layer NN", "Train on MNIST (Google Colab GPU)", "95%+ accuracy"] },
+        { name: "Review", hrs: 1.5, tasks: ["PyTorch cheat sheet", "Plan CNN week"] }
+      ]},
+      { theme: "CNNs (Computer Vision)", days: [
+        { name: "Convolutional layers", hrs: 2, tasks: ["What is convolution", "Filters, feature maps", "Visualize learned filters"] },
+        { name: "Pooling + padding", hrs: 1.5, tasks: ["Max/avg pooling", "Why pool", "Padding strategies"] },
+        { name: "CNN architectures", hrs: 2, tasks: ["LeNet, VGG idea", "Why deeper is better (sometimes)", "Read about ResNet"] },
+        { name: "Transfer learning", hrs: 2.5, tasks: ["Why fine-tune > from scratch", "Use pretrained ResNet", "Freeze + fine-tune layers"] },
+        { name: "Data augmentation", hrs: 2, tasks: ["torchvision transforms", "Why augmentation helps", "Practical examples"] },
+        { name: "Cat vs Dog project", hrs: 4, tasks: ["Use Kaggle Cat-Dog dataset", "Transfer learning with ResNet", "Get 95%+ accuracy"] },
+        { name: "Review", hrs: 1.5, tasks: ["CNN cheat sheet", "Plan sequences week"] }
+      ]},
+      { theme: "Sequences + Transformers Intro", days: [
+        { name: "RNN basics", hrs: 2, tasks: ["Sequential data idea", "RNN intuition", "Why vanilla RNNs fail"] },
+        { name: "LSTM, GRU", hrs: 2, tasks: ["LSTM gates", "GRU as simpler LSTM", "When to use each"] },
+        { name: "Attention", hrs: 2, tasks: ["Attention mechanism intuition", "Self-attention concept", "Why it changed everything"] },
+        { name: "Transformer architecture", hrs: 2, tasks: ["Encoder-decoder structure", "Multi-head attention", "Position encoding"] },
+        { name: "Karpathy GPT video", hrs: 3, tasks: ["Watch Andrej Karpathy 'Let's build GPT' part 1", "Take notes", "Pause and think"] },
+        { name: "Sentiment LSTM", hrs: 4, tasks: ["Sentiment analysis with LSTM", "IMDB dataset", "Push"] },
+        { name: "Month 8 review", hrs: 2, tasks: ["You understand DL now!", "Plan NLP/LLM month"] }
+      ]}
+    ]
+  },
+  {
+    title: "NLP + LLMs Deep Dive",
+    goal: "Modern NLP, transformers, LLM APIs, and RAG.",
+    weeks: [
+      { theme: "NLP Foundations", days: [
+        { name: "Tokenization", hrs: 2, tasks: ["Word vs subword tokenization", "BPE algorithm", "Try tokenizers library"] },
+        { name: "Embeddings", hrs: 2, tasks: ["Word2Vec, GloVe concept", "Vector spaces", "Visualize embeddings"] },
+        { name: "HuggingFace", hrs: 2, tasks: ["transformers library setup", "Use pipeline() for tasks", "Model Hub navigation"] },
+        { name: "Pre-trained BERT", hrs: 2.5, tasks: ["Use BERT for classification", "Fine-tune on small dataset", "AutoTokenizer + AutoModel"] },
+        { name: "Text preprocessing", hrs: 1.5, tasks: ["Cleaning text", "Common pipelines", "When NOT to clean"] },
+        { name: "Mini project", hrs: 4, tasks: ["Custom sentiment classifier with HF", "Fine-tune BERT-small", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["NLP cheat sheet", "Plan transformers week"] }
+      ]},
+      { theme: "Transformers Deeply", days: [
+        { name: "Self-attention math", hrs: 2.5, tasks: ["Q, K, V matrices", "Scaled dot-product", "Implement in NumPy"] },
+        { name: "Multi-head", hrs: 2, tasks: ["Why multi-head", "Heads in parallel", "Concat + project"] },
+        { name: "Encoder vs decoder", hrs: 2, tasks: ["Encoder-only (BERT)", "Decoder-only (GPT)", "Encoder-decoder (T5)"] },
+        { name: "BERT vs GPT", hrs: 1.5, tasks: ["Architectural diffs", "Use cases for each", "Pre-training objectives"] },
+        { name: "Karpathy GPT 1", hrs: 3, tasks: ["Build mini-GPT — Part 1", "Code along", "Push code"] },
+        { name: "Karpathy GPT 2", hrs: 3, tasks: ["Build mini-GPT — Part 2", "Train on Tiny Shakespeare", "Push trained model"] },
+        { name: "Review", hrs: 2, tasks: ["You built a baby GPT!", "Read attention paper abstract", "Plan API week"] }
+      ]},
+      { theme: "LLM APIs + Prompting", days: [
+        { name: "Claude API", hrs: 2, tasks: ["Anthropic account + API key", "First Claude API call", "Read Claude docs"] },
+        { name: "OpenAI API", hrs: 1.5, tasks: ["First GPT API call", "Compare costs + capabilities", "Pick a default for personal use"] },
+        { name: "Prompt eng basics", hrs: 2, tasks: ["Zero-shot, few-shot", "Clear instructions", "Read Anthropic prompt guide"] },
+        { name: "Chain-of-thought", hrs: 2, tasks: ["CoT prompting", "When it helps", "Examples on real tasks"] },
+        { name: "System prompts", hrs: 2, tasks: ["System vs user vs assistant roles", "Persona prompts", "Prompt structure patterns"] },
+        { name: "Function calling", hrs: 2.5, tasks: ["Tool/function calling concept", "Define + call tools", "Build a basic 'tool-using' bot"] },
+        { name: "AI tutor project", hrs: 3, tasks: ["AI tutor for any subject", "Streamlit UI", "Push"] }
+      ]},
+      { theme: "Embeddings + RAG", days: [
+        { name: "Text embeddings", hrs: 2, tasks: ["Embedding APIs (OpenAI, Voyage)", "Compare similar texts", "sentence-transformers locally"] },
+        { name: "Vector DBs", hrs: 2, tasks: ["ChromaDB intro", "Add docs, query", "When to use vector DBs"] },
+        { name: "Semantic search", hrs: 2, tasks: ["Build basic semantic search", "Compare to keyword search", "Hybrid search idea"] },
+        { name: "First RAG app", hrs: 2.5, tasks: ["RAG architecture", "Embed → store → retrieve → generate", "Build minimal RAG"] },
+        { name: "Chunking", hrs: 1.5, tasks: ["Chunking strategies", "Overlap", "Trade-offs"] },
+        { name: "Chat with PDF", hrs: 4, tasks: ["Chat with your PDF app", "PDF upload, chunk, embed, RAG", "Push + deploy"] },
+        { name: "Month 9 review", hrs: 2, tasks: ["You can build LLM apps now!", "Plan agents month"] }
+      ]}
+    ]
+  },
+  {
+    title: "AI Agents",
+    goal: "Build working AI agents — single, multi-agent, with tools and memory.",
+    weeks: [
+      { theme: "Agent Concepts", days: [
+        { name: "What is an agent", hrs: 2, tasks: ["Read Anthropic 'Building effective agents'", "Agent = LLM + tools + memory + loop", "Take notes"] },
+        { name: "ReAct pattern", hrs: 2, tasks: ["Reason → Act → Observe loop", "Read original ReAct paper abstract", "Sketch one on paper"] },
+        { name: "Tool use deeply", hrs: 2, tasks: ["Tool descriptions matter", "Common tools (search, code, files)", "Tool design principles"] },
+        { name: "Agentic loops", hrs: 2, tasks: ["When to stop the loop", "Max iterations", "Error recovery"] },
+        { name: "Single-agent design", hrs: 1.5, tasks: ["Single-agent vs multi-agent", "When you need multiple", "Most problems = 1 agent"] },
+        { name: "Build first agent", hrs: 4, tasks: ["No framework — pure Python + Claude API", "Tool: web search via API", "Make it answer 5 real questions"] },
+        { name: "Review", hrs: 1.5, tasks: ["Agent design notes", "Plan LangChain week"] }
+      ]},
+      { theme: "LangChain / LangGraph", days: [
+        { name: "LangChain basics", hrs: 2, tasks: ["Install langchain", "LLM + prompt + chain", "First LangChain script"] },
+        { name: "Chains + prompts", hrs: 2, tasks: ["LCEL (LangChain Expression Language)", "PromptTemplate", "Output parsers"] },
+        { name: "LangGraph", hrs: 2.5, tasks: ["Why LangGraph for agents", "Nodes, edges, state", "First LangGraph agent"] },
+        { name: "Memory", hrs: 2, tasks: ["Short-term (conversation history)", "Long-term (vector DB)", "When each matters"] },
+        { name: "Tools integration", hrs: 2, tasks: ["LangChain tools", "Custom tools", "Tool routing"] },
+        { name: "Web search agent", hrs: 4, tasks: ["Agent with web search", "Streamlit UI", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["LangChain cheat sheet", "Plan custom agents week"] }
+      ]},
+      { theme: "Custom Agents", days: [
+        { name: "Code execution agent", hrs: 2.5, tasks: ["Agent that writes + runs Python", "Sandboxed execution", "Iterate on errors"] },
+        { name: "File ops agent", hrs: 2, tasks: ["Agent that reads/writes files", "Safety considerations", "Local file assistant"] },
+        { name: "Multi-tool agents", hrs: 2, tasks: ["Combine 3-4 tools", "Tool selection logic", "Test edge cases"] },
+        { name: "Error handling", hrs: 1.5, tasks: ["Retries + backoff", "Graceful failures", "Logging agent runs"] },
+        { name: "Agent eval basics", hrs: 2, tasks: ["How to evaluate agents", "Manual + auto evals", "LLM-as-judge"] },
+        { name: "Personal AI assistant", hrs: 4, tasks: ["Calendar + email + web search agent", "OR use MCP servers", "Push"] },
+        { name: "Review", hrs: 1.5, tasks: ["What makes agents fail", "Plan multi-agent week"] }
+      ]},
+      { theme: "Multi-Agent Systems", days: [
+        { name: "CrewAI / AutoGen", hrs: 2, tasks: ["Pick one framework", "Hello world multi-agent", "Compare to single-agent"] },
+        { name: "Roles + delegation", hrs: 2, tasks: ["Researcher, writer, reviewer roles", "Delegation patterns", "Hierarchical vs flat"] },
+        { name: "Communication", hrs: 1.5, tasks: ["How agents talk", "Shared memory", "Message passing"] },
+        { name: "Orchestration", hrs: 2, tasks: ["Orchestrator-workers pattern", "Routing", "Common pitfalls"] },
+        { name: "MCP intro", hrs: 2, tasks: ["Model Context Protocol", "Why MCP matters", "Try a community MCP server"] },
+        { name: "Multi-agent project", hrs: 4, tasks: ["Research agent team (researcher → writer → editor)", "Output: blog post on any topic", "Push"] },
+        { name: "Month 10 review", hrs: 2, tasks: ["You build agents now!", "Plan production month"] }
+      ]}
+    ]
+  },
+  {
+    title: "Production AI Apps",
+    goal: "Ship real AI apps to real users — UIs, deployment, observability.",
+    weeks: [
+      { theme: "AI Frontends", days: [
+        { name: "Streamlit basics", hrs: 2, tasks: ["Install + first app", "Layout components", "Convert old script to Streamlit"] },
+        { name: "Streamlit advanced", hrs: 2, tasks: ["session_state", "Caching", "Multipage apps"] },
+        { name: "Gradio", hrs: 1.5, tasks: ["Gradio for ML demos", "When Gradio > Streamlit", "Share on HuggingFace Spaces"] },
+        { name: "Streaming UI", hrs: 2, tasks: ["Streaming chat responses", "Server-sent events basics", "Better UX for slow LLMs"] },
+        { name: "Next.js intro (optional)", hrs: 2, tasks: ["Why Next for serious frontend", "Hello world", "Skip if Streamlit is enough"] },
+        { name: "Streamlit AI app", hrs: 4, tasks: ["Pick best old AI experiment", "Build full Streamlit UI", "Deploy to Streamlit Cloud"] },
+        { name: "Review", hrs: 1.5, tasks: ["UI patterns notes", "Plan production arch week"] }
+      ]},
+      { theme: "Production Architecture", days: [
+        { name: "FastAPI + LLM", hrs: 2, tasks: ["LLM endpoint with FastAPI", "Streaming endpoint", "Error handling for API failures"] },
+        { name: "Streaming SSE", hrs: 2, tasks: ["Server-sent events", "Implement streaming chat backend", "Test with frontend"] },
+        { name: "Background tasks", hrs: 2, tasks: ["Celery + Redis basics", "Long-running tasks", "Job queues"] },
+        { name: "Caching", hrs: 1.5, tasks: ["Cache LLM responses", "Cache embeddings", "When NOT to cache"] },
+        { name: "Rate limiting", hrs: 1.5, tasks: ["Per-user rate limits", "slowapi for FastAPI", "Why rate limits matter"] },
+        { name: "Cost optimization", hrs: 2.5, tasks: ["Model selection (cheap vs smart)", "Prompt compression", "Estimate costs"] },
+        { name: "Review", hrs: 1.5, tasks: ["Production checklist", "Plan observability week"] }
+      ]},
+      { theme: "Observability + Eval", days: [
+        { name: "Logging LLM calls", hrs: 2, tasks: ["Log inputs/outputs", "Log latency + tokens", "Privacy considerations"] },
+        { name: "LangSmith / Helicone", hrs: 2, tasks: ["Set up LangSmith", "Trace agent runs", "Debug failed runs"] },
+        { name: "Eval frameworks", hrs: 2, tasks: ["Why evals matter", "Build a small eval suite", "Track regressions"] },
+        { name: "LLM-as-judge", hrs: 2, tasks: ["LLM-as-judge concept", "Build a simple judge", "Limits of LLM judges"] },
+        { name: "A/B testing prompts", hrs: 2, tasks: ["Prompt versioning", "A/B test 2 prompts", "Decide based on data"] },
+        { name: "User feedback loop", hrs: 2, tasks: ["Thumbs up/down UI", "Store feedback", "Use it to improve"] },
+        { name: "Review", hrs: 1.5, tasks: ["Observability checklist", "Plan deployment week"] }
+      ]},
+      { theme: "Deployment + Scale", days: [
+        { name: "Docker for AI", hrs: 2, tasks: ["Dockerfile for FastAPI + LLM app", "Build + push to registry", "Run locally"] },
+        { name: "Deploy AI app", hrs: 2, tasks: ["Deploy to Railway/Render", "Connect Postgres + Redis", "Public URL"] },
+        { name: "AWS/GCP basics", hrs: 2, tasks: ["EC2 / Cloud Run intro", "When to leave Railway", "Cost basics"] },
+        { name: "Vector DB hosting", hrs: 1.5, tasks: ["Pinecone / Weaviate / Supabase", "Pick one + deploy", "Cost considerations"] },
+        { name: "Custom domain + analytics", hrs: 2, tasks: ["Buy + connect domain", "Add analytics (Plausible/PostHog)", "Track real usage"] },
+        { name: "Deploy 3 AI apps", hrs: 4, tasks: ["Polish + deploy 3 best AI projects", "Each has custom domain", "Share publicly"] },
+        { name: "Month 11 review", hrs: 2, tasks: ["You ship AI apps now!", "Plan capstone month"] }
+      ]}
+    ]
+  },
+  {
+    title: "Capstone + Specialization",
+    goal: "Build one ambitious project, polish portfolio, and prep for what's next.",
+    weeks: [
+      { theme: "Capstone — Build", days: [
+        { name: "Pick + plan", hrs: 2.5, tasks: ["Pick capstone idea (be ambitious)", "1-page spec doc", "List milestones"] },
+        { name: "Architecture", hrs: 2, tasks: ["Tech stack decisions", "Data flow diagram", "Identify risks"] },
+        { name: "Backend setup", hrs: 3, tasks: ["FastAPI scaffold", "DB models", "First endpoint working"] },
+        { name: "Core agent logic", hrs: 4, tasks: ["Build the main AI logic", "Tools + memory", "First end-to-end run"] },
+        { name: "Frontend", hrs: 3, tasks: ["Streamlit or Next.js UI", "Connect to backend", "Basic flow working"] },
+        { name: "Integration", hrs: 4, tasks: ["End-to-end flow", "Bug fixes", "First demo to a friend"] },
+        { name: "Review", hrs: 2, tasks: ["What's working, what's not", "Re-prioritize", "Plan polish week"] }
+      ]},
+      { theme: "Capstone — Polish", days: [
+        { name: "Auth + payments", hrs: 3, tasks: ["Auth (Clerk/Supabase/custom)", "Payments (Razorpay/Stripe) if applicable", "Test full flow"] },
+        { name: "Testing + bugs", hrs: 3, tasks: ["Add critical tests", "Fix top 10 bugs", "Edge cases"] },
+        { name: "Deployment", hrs: 2.5, tasks: ["Deploy to production", "Custom domain", "HTTPS + monitoring"] },
+        { name: "Polish UX", hrs: 2.5, tasks: ["Loading states", "Error messages", "Mobile responsive"] },
+        { name: "README + demo video", hrs: 2.5, tasks: ["Write killer README", "Record 2-min demo video", "Add to GitHub"] },
+        { name: "Get beta testers", hrs: 2, tasks: ["Find 3 real beta testers", "Watch them use it", "Take notes"] },
+        { name: "Iterate", hrs: 3, tasks: ["Fix top 3 user complaints", "Ship updates", "Get to 10 active users"] }
+      ]},
+      { theme: "System Design + DSA Refresh", days: [
+        { name: "System design intro", hrs: 2, tasks: ["What is system design", "Common patterns", "Read 1 case study"] },
+        { name: "Scalability concepts", hrs: 2, tasks: ["Load balancers, caches, queues", "Stateless services", "DB sharding intro"] },
+        { name: "LeetCode mediums 1", hrs: 2.5, tasks: ["3 medium problems", "Focus on patterns (sliding window, two pointers)", "Talk through solutions"] },
+        { name: "LeetCode mediums 2", hrs: 2.5, tasks: ["3 more mediums", "Different topic this time", "Build pattern library"] },
+        { name: "Behavioral prep", hrs: 1.5, tasks: ["STAR format", "Prepare 5 stories from your year", "Practice telling them out loud"] },
+        { name: "Mock interview", hrs: 2.5, tasks: ["Pair up with someone (Discord)", "Or use Pramp / interviewing.io", "Get feedback"] },
+        { name: "Sys design mock", hrs: 2.5, tasks: ["Design a chat app", "Or design an AI agent platform", "Time-boxed (45 min)"] }
+      ]},
+      { theme: "Portfolio + Brand", days: [
+        { name: "GitHub polish", hrs: 2, tasks: ["Profile README", "Pin top 6 repos", "Make sure all READMEs are great"] },
+        { name: "Portfolio site", hrs: 3, tasks: ["Build with Astro/Next.js", "Showcase capstone + 5 best projects", "Deploy"] },
+        { name: "LinkedIn", hrs: 1.5, tasks: ["Update headline + summary", "Add all projects", "Connect with builders"] },
+        { name: "Twitter/X presence", hrs: 1.5, tasks: ["Build-in-public account", "Share what you built this year", "Follow AI builders"] },
+        { name: "Open source PR", hrs: 3, tasks: ["Find a small bug in popular AI repo", "Submit a PR", "Even tiny ones count"] },
+        { name: "Technical blog post", hrs: 3, tasks: ["Write 1 deep blog post", "On Hashnode/Medium/your site", "Share publicly"] },
+        { name: "1-year retrospective", hrs: 2, tasks: ["Write down everything you can do now vs Day 1", "Pick next 6-month focus", "CELEBRATE — you did it 🎉"] }
+      ]}
+    ]
+  }
+];
+
+// ============ APP STATE ============
+let currentUser = null;
+let state = {
+  selectedMonth: null,
+  selectedWeek: 0,
+  completed: new Set(),
+};
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+// ============ AUTH ============
+function handleLogin(event) {
+  event.preventDefault();
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const errorEl = document.getElementById('loginError');
+
+  if (USERS[username] && USERS[username] === password) {
+    currentUser = username;
+    storage.set('auth:current', username);
+    errorEl.classList.remove('show');
+    showDashboard();
+  } else {
+    errorEl.classList.add('show');
+    document.getElementById('password').value = '';
+  }
+}
+
+function handleLogout() {
+  currentUser = null;
+  storage.remove('auth:current');
+  document.getElementById('dashboard').classList.remove('active');
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  state.completed = new Set();
+  state.selectedMonth = null;
+}
+
+function checkAuth() {
+  const saved = storage.get('auth:current');
+  if (saved && USERS[saved]) {
+    currentUser = saved;
+    showDashboard();
+  }
+}
+
+function showDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboard').classList.add('active');
+  loadUserProgress();
+  initDashboard();
+}
+
+// ============ USER-NAMESPACED STORAGE ============
+function progressKey() { return `progress:${currentUser}`; }
+
+function loadUserProgress() {
+  try {
+    const raw = storage.get(progressKey());
+    if (raw) state.completed = new Set(JSON.parse(raw));
+    else state.completed = new Set();
+  } catch (e) { state.completed = new Set(); }
+}
+
+function saveUserProgress() {
+  storage.set(progressKey(), JSON.stringify([...state.completed]));
+}
+
+// ============ HELPERS ============
+function dayDate(monthIdx, weekIdx, dayIdx) {
+  const totalDays = monthIdx * 28 + weekIdx * 7 + dayIdx;
+  const d = new Date(START_DATE);
+  d.setDate(d.getDate() + totalDays);
+  return d;
+}
+function fmtDate(d) { return `${MONTH_NAMES_SHORT[d.getMonth()]} ${d.getDate()}`; }
+function dayOfYear(d) { return Math.floor((d - START_DATE) / (1000 * 60 * 60 * 24)); }
+function currentDayIdx() {
+  const idx = dayOfYear(today);
+  if (idx < 0) return -1;
+  if (idx >= 336) return 336;
+  return idx;
+}
+function taskKey(m, w, d, t) { return `${m}-${w}-${d}-${t}`; }
+function dayCompletion(m, w, d) {
+  const day = ROADMAP[m].weeks[w].days[d];
+  const total = day.tasks.length;
+  const done = day.tasks.filter((_, t) => state.completed.has(taskKey(m, w, d, t))).length;
+  return { done, total, all: done === total && total > 0 };
+}
+function weekCompletion(m, w) {
+  const week = ROADMAP[m].weeks[w];
+  let done = 0, total = 0;
+  week.days.forEach((day, d) => {
+    total += day.tasks.length;
+    day.tasks.forEach((_, t) => { if (state.completed.has(taskKey(m, w, d, t))) done++; });
+  });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function monthCompletion(m) {
+  let done = 0, total = 0;
+  ROADMAP[m].weeks.forEach((_, w) => {
+    const wc = weekCompletion(m, w);
+    done += wc.done; total += wc.total;
+  });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function totalCompletion() {
+  let done = 0, total = 0;
+  ROADMAP.forEach((_, m) => {
+    const mc = monthCompletion(m);
+    done += mc.done; total += mc.total;
+  });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+// ============ RENDER ============
+function renderUserPill() {
+  const initials = currentUser.replace(/[^a-z0-9]/gi, '').slice(-2).toUpperCase();
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userGreeting').textContent = `Hi, ${currentUser}`;
+}
+
+function renderHero() {
+  const cur = currentDayIdx();
+  const tc = totalCompletion();
+  document.getElementById('currentDay').innerHTML = `${cur < 0 ? 0 : cur + 1}<span class="unit">/ 336</span>`;
+  document.getElementById('tasksDone').innerHTML = `${tc.done}<span class="unit">/ ${tc.total}</span>`;
+  document.getElementById('progressPct').innerHTML = `${tc.pct}<span class="unit">%</span>`;
+  document.getElementById('progressBar').style.width = tc.pct + '%';
+
+  let streak = 0;
+  for (let i = currentDayIdx(); i >= 0; i--) {
+    const m = Math.floor(i / 28);
+    const w = Math.floor((i % 28) / 7);
+    const d = i % 7;
+    if (m >= ROADMAP.length) continue;
+    const dc = dayCompletion(m, w, d);
+    if (dc.all) streak++;
+    else break;
+  }
+  document.getElementById('streak').innerHTML = `${streak}<span class="unit">days</span>`;
+}
+
+function renderToday() {
+  const cur = currentDayIdx();
+  const card = document.getElementById('todayCard');
+  if (cur < 0) {
+    card.innerHTML = `
+      <div class="today-card">
+        <div class="today-header">
+          <span class="today-label">Starts soon</span>
+          <span class="today-date">${fmtDate(START_DATE)}</span>
+        </div>
+        <div class="today-title">Get ready — Day 1 begins May 11</div>
+        <div class="today-meta">Use today to set up: install Python, VS Code, and clear your schedule for tomorrow.</div>
+      </div>`;
+    return;
+  }
+  if (cur >= 336) {
+    card.innerHTML = `<div class="today-card"><div class="today-title">🎉 You finished the year!</div></div>`;
+    return;
+  }
+  const m = Math.floor(cur / 28);
+  const w = Math.floor((cur % 28) / 7);
+  const d = cur % 7;
+  const day = ROADMAP[m].weeks[w].days[d];
+  const date = dayDate(m, w, d);
+  card.innerHTML = `
+    <div class="today-card has-today">
+      <div class="today-header">
+        <span class="today-label">Today · Day ${cur + 1}</span>
+        <span class="today-date">${DAY_NAMES[date.getDay()]} · ${fmtDate(date)}</span>
+      </div>
+      <div class="today-title">${day.name}</div>
+      <div class="today-meta">Month ${m + 1}: ${ROADMAP[m].title} · Week ${w + 1}: ${ROADMAP[m].weeks[w].theme} · ~${day.hrs}h focus</div>
+      <div class="task-list">
+        ${day.tasks.map((t, i) => {
+          const checked = state.completed.has(taskKey(m, w, d, i));
+          return `<div class="task ${checked ? 'checked' : ''}" onclick="toggleTask(${m},${w},${d},${i})">
+            <div class="task-checkbox"></div>
+            <div class="task-text">${t}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function renderMonthGrid() {
+  const grid = document.getElementById('monthGrid');
+  const cur = currentDayIdx();
+  const curMonth = cur >= 0 ? Math.floor(cur / 28) : -1;
+  grid.innerHTML = ROADMAP.map((m, i) => {
+    const mc = monthCompletion(i);
+    const isActive = i === state.selectedMonth;
+    const isCompleted = mc.pct === 100;
+    const isCurrent = i === curMonth;
+    return `
+      <button class="month-card ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}" onclick="selectMonth(${i})">
+        <div class="month-num">M${String(i + 1).padStart(2, '0')}${isCurrent ? ' · NOW' : ''}</div>
+        <div class="month-name">${m.title}</div>
+        <div class="month-progress">
+          <span>${mc.done}/${mc.total} tasks</span>
+          <span>${mc.pct}%</span>
+        </div>
+        <div class="month-progress-bar">
+          <div class="month-progress-fill" style="width: ${mc.pct}%"></div>
+        </div>
+      </button>`;
+  }).join('');
+}
+
+function renderDetail() {
+  const view = document.getElementById('detailView');
+  if (state.selectedMonth === null) {
+    view.innerHTML = `
+      <div class="detail-view">
+        <div class="empty-state">
+          <div class="empty-state-title">Pick a month above</div>
+          <div>Tap any month card to see weekly and daily tasks.</div>
+        </div>
+      </div>`;
+    return;
+  }
+  const m = state.selectedMonth;
+  const w = state.selectedWeek;
+  const month = ROADMAP[m];
+  const week = month.weeks[w];
+  const wStart = dayDate(m, w, 0);
+  const wEnd = dayDate(m, w, 6);
+  const cur = currentDayIdx();
+
+  view.innerHTML = `
+    <div class="detail-view">
+      <div class="detail-header">
+        <div class="detail-eyebrow">Month ${m + 1} · ${monthCompletion(m).pct}% complete</div>
+        <h2 class="detail-title">${month.title}</h2>
+        <div class="detail-goal">${month.goal}</div>
+      </div>
+      <div class="week-tabs">
+        ${month.weeks.map((wk, idx) => {
+          const wc = weekCompletion(m, idx);
+          const allDone = wc.pct === 100;
+          return `<button class="week-tab ${idx === w ? 'active' : ''}" onclick="selectWeek(${idx})">
+            Week ${idx + 1} · ${wk.theme}${allDone ? '<span class="week-progress-dot"></span>' : ''}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="week-info">
+        <span><strong>Theme:</strong> ${week.theme}</span>
+        <span><strong>${fmtDate(wStart)} – ${fmtDate(wEnd)}</strong></span>
+      </div>
+      <div class="day-list">
+        ${week.days.map((day, d) => {
+          const date = dayDate(m, w, d);
+          const dc = dayCompletion(m, w, d);
+          const dayIdx = m * 28 + w * 7 + d;
+          const isToday = dayIdx === cur;
+          return `
+            <div class="day-card ${isToday ? 'is-today' : ''} ${dc.all ? 'all-done' : ''}">
+              <div class="day-header">
+                <div class="day-meta">
+                  <span class="day-num">D${String(dayIdx + 1).padStart(3, '0')}</span>
+                  <span class="day-name">${day.name}</span>
+                  <span class="day-date">${DAY_NAMES[date.getDay()]} · ${fmtDate(date)}</span>
+                </div>
+                <div class="day-hours">~${day.hrs}h</div>
+              </div>
+              <div class="task-list">
+                ${day.tasks.map((t, ti) => {
+                  const checked = state.completed.has(taskKey(m, w, d, ti));
+                  return `<div class="task ${checked ? 'checked' : ''}" onclick="toggleTask(${m},${w},${d},${ti})">
+                    <div class="task-checkbox"></div>
+                    <div class="task-text">${t}</div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ============ ACTIONS ============
+function selectMonth(i) {
+  state.selectedMonth = i;
+  state.selectedWeek = 0;
+  renderMonthGrid();
+  renderDetail();
+  document.getElementById('detailView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function selectWeek(i) {
+  state.selectedWeek = i;
+  renderDetail();
+}
+function toggleTask(m, w, d, t) {
+  const k = taskKey(m, w, d, t);
+  if (state.completed.has(k)) state.completed.delete(k);
+  else state.completed.add(k);
+  saveUserProgress();
+  renderHero();
+  renderToday();
+  renderMonthGrid();
+  if (state.selectedMonth !== null) renderDetail();
+}
+function resetProgress() {
+  if (!confirm('Reset YOUR progress? Other users will not be affected.')) return;
+  state.completed = new Set();
+  saveUserProgress();
+  renderHero();
+  renderToday();
+  renderMonthGrid();
+  if (state.selectedMonth !== null) renderDetail();
+}
+
+// ============ INIT ============
+function initDashboard() {
+  const cur = currentDayIdx();
+  if (cur >= 0 && cur < 336) {
+    state.selectedMonth = Math.floor(cur / 28);
+    state.selectedWeek = Math.floor((cur % 28) / 7);
+  } else if (cur < 0) {
+    state.selectedMonth = 0;
+    state.selectedWeek = 0;
+  }
+  renderUserPill();
+  renderHero();
+  renderToday();
+  renderMonthGrid();
+  renderDetail();
+}
+
+// On page load
+checkAuth();
+</script>
+</body>
+</html>
